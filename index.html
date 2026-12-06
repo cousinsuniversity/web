@@ -1,1 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cousins University Digital - Online Application</title>
+    <style>
+        :root {
+            --bg-1: #0b1220;
+            --bg-2: #12213d;
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-strong: rgba(255, 255, 255, 0.13);
+            --border: rgba(255, 255, 255, 0.18);
+            --text: #f3f7ff;
+            --muted: #b3c2dc;
+            --accent: #38bdf8;
+            --accent-2: #6366f1;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at 12% 15%, #1d4ed8 0%, transparent 40%),
+                        radial-gradient(circle at 88% 80%, #0ea5e9 0%, transparent 42%),
+                        linear-gradient(140deg, var(--bg-1), var(--bg-2));
+            color: var(--text);
+            padding: 28px 18px 60px;
+        }
+        .container {
+            max-width: 1080px;
+            margin: 0 auto;
+        }
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            padding: 18px 24px;
+            border-radius: 20px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            margin-bottom: 24px;
+        }
+        .brand h1 {
+            font-size: 1.35rem;
+            letter-spacing: -0.02em;
+        }
+        .brand p {
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-top: 2px;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: #fff;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+        .nav-link:hover {
+            transform: translateY(-1px);
+            opacity: 0.94;
+        }
+        .notice-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+        .notice-pill {
+            padding: 14px 16px;
+            border-radius: 16px;
+            background: var(--glass);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(14px);
+            font-size: 0.86rem;
+            color: var(--muted);
+        }
+        .notice-pill strong {
+            display: block;
+            color: var(--text);
+            margin-bottom: 4px;
+            font-size: 0.92rem;
+        }
+        .layout {
+            display: grid;
+            grid-template-columns: 1.55fr 1fr;
+            gap: 22px;
+            align-items: start;
+        }
+        @media (max-width: 880px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 24px;
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+        }
+        .card h2 {
+            font-size: 1.18rem;
+            margin-bottom: 6px;
+        }
+        .card-sub {
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-bottom: 18px;
+            line-height: 1.45;
+        }
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+        @media (max-width: 600px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        .field label {
+            font-size: 0.83rem;
+            font-weight: 600;
+            color: #d7e3f8;
+        }
+        .field input,
+        .field select {
+            width: 100%;
+            padding: 11px 13px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(10, 18, 34, 0.68);
+            color: var(--text);
+            font-size: 0.92rem;
+            outline: none;
+        }
+        .field input:focus,
+        .field select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+        .btn-primary {
+            width: 100%;
+            border: none;
+            padding: 13px 18px;
+            border-radius: 13px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            cursor: pointer;
+            margin-top: 6px;
+            transition: transform 0.15s ease, opacity 0.15s ease;
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            opacity: 0.95;
+        }
+        .btn-primary:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+        .banner {
+            display: none;
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            border: 1px solid transparent;
+        }
+        .banner.show {
+            display: block;
+        }
+        .banner.success {
+            background: rgba(34, 197, 94, 0.14);
+            border-color: rgba(34, 197, 94, 0.45);
+            color: #dcfce7;
+        }
+        .banner.error {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.45);
+            color: #fee2e2;
+        }
+        .banner.info {
+            background: rgba(56, 189, 248, 0.14);
+            border-color: rgba(56, 189, 248, 0.45);
+            color: #e0f2fe;
+        }
+        .status-box {
+            margin-top: 16px;
+            padding: 16px;
+            border-radius: 16px;
+            background: rgba(10, 18, 34, 0.62);
+            border: 1px solid var(--border);
+            display: none;
+        }
+        .status-box.show {
+            display: block;
+        }
+        .status-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 7px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 0.87rem;
+        }
+        .status-row:last-child {
+            border-bottom: none;
+        }
+        .status-row span:first-child {
+            color: var(--muted);
+        }
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .badge.pending {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fde68a;
+        }
+        .badge.accepted {
+            background: rgba(34, 197, 94, 0.2);
+            color: #bbf7d0;
+        }
+        .badge.conditional {
+            background: rgba(56, 189, 248, 0.2);
+            color: #bae6fd;
+        }
+        .badge.rejected {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fecaca;
+        }
+    </style>
+</head>
+<body data-page="apply">
+    <div class="container">
+        <header class="topbar">
+            <div class="brand">
+                <h1>Cousins University Digital</h1>
+                <p>100% Online Admissions Portal &bull; No Sections &bull; SHS (2 Semesters) &amp; College (3 Semesters)</p>
+            </div>
+            <a class="nav-link" href="portal.html">Student SIS Login &rarr;</a>
+        </header>
 
+        <section class="notice-strip">
+            <div class="notice-pill">
+                <strong>Entrance Exam Waived</strong>
+                Admission is evaluated using your recent grades and current semester completion status.
+            </div>
+            <div class="notice-pill">
+                <strong>Email Acceptance Notice</strong>
+                Once reviewed, your Letter of Acceptance and Student ID login are emailed automatically.
+            </div>
+            <div class="notice-pill">
+                <strong>GCash-Only Online Billing</strong>
+                Choose Full Payment, Semester Installment, or Study Now, Pay Later upon enrollment.
+            </div>
+        </section>
+
+        <main class="layout">
+            <section class="card">
+                <h2>Online Admission Application</h2>
+                <p class="card-sub">Select your target level and program carefully. Once admitted, your level and program are locked in your Student SIS account for subject enrollment.</p>
+
+                <form id="applicationForm">
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="appFullName">Full Legal Name</label>
+                            <input type="text" id="appFullName" required placeholder="Juan Dela Cruz">
+                        </div>
+                        <div class="field">
+                            <label for="appEmail">Active Email Address</label>
+                            <input type="email" id="appEmail" required placeholder="student@gmail.com">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="appContactNo">Mobile Number (GCash / SMS)</label>
+                            <input type="text" id="appContactNo" required placeholder="09XXXXXXXXX">
+                        </div>
+                        <div class="field">
+                            <label for="appSchoolYear">Target School Year</label>
+                            <input type="text" id="appSchoolYear" value="2026-2027" required>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="appLevel">Academic Level</label>
+                            <select id="appLevel" required>
+                                <option value="SHS">Senior High School (2 Semesters)</option>
+                                <option value="College">College (3 Semesters)</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="appProgram">Program / Strand</label>
+                            <input type="text" id="appProgram" required placeholder="e.g., STEM, ABM, BSIS, BSCS">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="appYearLevel">Incoming Grade / Year Level</label>
+                            <select id="appYearLevel" required></select>
+                        </div>
+                        <div class="field">
+                            <label for="appSemester">Incoming Semester</label>
+                            <select id="appSemester" required></select>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="appPrevSchool">Previous / Current School</label>
+                            <input type="text" id="appPrevSchool" required placeholder="Name of previous school">
+                        </div>
+                        <div class="field">
+                            <label for="appGradeAvg">Latest General Average / GWA</label>
+                            <input type="text" id="appGradeAvg" required placeholder="e.g., 91.5% or 1.75 GWA">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="appTermStatus">Current Semester Status</label>
+                            <select id="appTermStatus" required>
+                                <option value="Completed">Completed (Final Grades Available)</option>
+                                <option value="Ongoing / Pending Grades">Ongoing / Pending Grades (For Conditional Review)</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="appPaymentPlan">Preferred GCash Payment Option</label>
+                            <select id="appPaymentPlan" required>
+                                <option value="Full Payment">Full Payment</option>
+                                <option value="Installment">Semester Installment</option>
+                                <option value="Study Now Pay Later">Study Now, Pay Later (Pay Anytime)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="submitAppBtn">Submit Online Application</button>
+                    <div id="applyStatusBanner" class="banner"></div>
+                </form>
+            </section>
+
+            <aside class="card">
+                <h2>Track Application Status</h2>
+                <p class="card-sub">Enter your Application Reference Number to check whether your admission is Pending, Accepted, Conditional, or Rejected.</p>
+
+                <form id="statusForm">
+                    <div class="field">
+                        <label for="trackRefInput">Application Reference Number</label>
+                        <input type="text" id="trackRefInput" required placeholder="APP-2026-0001">
+                    </div>
+                    <button type="submit" class="btn-primary" id="trackBtn">Check Application Status</button>
+                </form>
+
+                <div id="trackErrorBanner" class="banner error"></div>
+
+                <div id="trackResultBox" class="status-box">
+                    <div class="status-row">
+                        <span>Reference No.</span>
+                        <strong id="resAppId">-</strong>
+                    </div>
+                    <div class="status-row">
+                        <span>Applicant</span>
+                        <strong id="resFullName">-</strong>
+                    </div>
+                    <div class="status-row">
+                        <span>Level &amp; Program</span>
+                        <strong id="resProgram">-</strong>
+                    </div>
+                    <div class="status-row">
+                        <span>Current Term Status</span>
+                        <strong id="resTermStatus">-</strong>
+                    </div>
+                    <div class="status-row">
+                        <span>Decision</span>
+                        <span id="resDecisionBadge" class="badge pending">Pending</span>
+                    </div>
+                    <div class="status-row">
+                        <span>Assigned Student ID</span>
+                        <strong id="resStudentId">Pending Approval</strong>
+                    </div>
+                    <div class="status-row">
+                        <span>Registrar Notes</span>
+                        <strong id="resNotes">-</strong>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
